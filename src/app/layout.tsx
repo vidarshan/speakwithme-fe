@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { createTheme, MantineProvider } from "@mantine/core";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,10 +23,50 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const theme = createTheme({
+    defaultRadius: "xl",
+    headings: {
+      fontFamily: "Geist, serif",
+      sizes: {
+        h1: {
+          fontSize: "clamp(2rem, 5vw, 4rem)",
+          lineHeight: "1.2",
+          fontWeight: "700",
+        },
+        h2: {
+          fontSize: "clamp(1.75rem, 4.5vw, 3.5rem)",
+          lineHeight: "1.3",
+          fontWeight: "700",
+        },
+        h3: {
+          fontSize: "clamp(1.5rem, 4vw, 2.5rem)",
+          lineHeight: "1.4",
+          fontWeight: "700",
+        },
+        // Define other heading sizes as needed
+      },
+    },
+    primaryShade: 6,
+    colors: {
+      blue: [
+        "#e6f0ff", // 0 - very light (backgrounds, hover)
+        "#cce0ff", // 1
+        "#99c2ff", // 2
+        "#66a3ff", // 3
+        "#3385ff", // 4
+        "#0066ff", // 5
+        "#004aad", // 6 - your base
+        "#003a87", // 7
+        "#002b66", // 8
+        "#001a40", // 9 - darkest
+      ],
+    },
+  });
+
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {children}
+        <MantineProvider theme={theme}>{children}</MantineProvider>
       </body>
     </html>
   );

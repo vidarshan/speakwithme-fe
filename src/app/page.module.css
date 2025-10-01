@@ -165,3 +165,45 @@ a.secondary {
     filter: invert();
   }
 }
+
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+  background: #f9f9f9;
+  font-family: Arial, sans-serif;
+}
+
+.fade-text {
+  transition: opacity 0.5s ease-in-out;
+  opacity: 1;
+}
+
+.fade-text.hide {
+  opacity: 0;
+}
+
+
+.fade-text {
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+.fade-text.show {
+  opacity: 1;
+}
+.fade-text.hide {
+  opacity: 0;
+}
+
+.fade-text {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.fade-text.show {
+  opacity: 1;
+}
